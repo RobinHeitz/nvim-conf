@@ -78,108 +78,145 @@ return {
       vim.fn.sign_define(hl, { text = icon, texthl = hl, numhl = "" })
     end
 
-    mason_lspconfig.setup_handlers({
-      -- default handler for installed servers
-      function(server_name)
-        lspconfig[server_name].setup({
-          capabilities = capabilities,
-        })
-      end,
-      ["svelte"] = function()
-        -- configure svelte server
-        lspconfig["svelte"].setup({
-          capabilities = capabilities,
-          on_attach = function(client, bufnr)
-            vim.api.nvim_create_autocmd("BufWritePost", {
-              pattern = { "*.js", "*.ts" },
-              callback = function(ctx)
-                -- Here use ctx.match instead of ctx.file
-                client.notify("$/onDidChangeTsOrJsFile", { uri = ctx.match })
-              end,
-            })
-          end,
-        })
-      end,
-      ["graphql"] = function()
-        -- configure graphql language server
-        lspconfig["graphql"].setup({
-          capabilities = capabilities,
-          filetypes = { "graphql", "gql", "svelte", "typescriptreact", "javascriptreact" },
-        })
-      end,
-      ["emmet_ls"] = function()
-        -- configure emmet language server
-        lspconfig["emmet_ls"].setup({
-          capabilities = capabilities,
-          filetypes = { "html", "typescriptreact", "javascriptreact", "css", "sass", "scss", "less", "svelte" },
-        })
-      end,
-      ["templ"] = function()
-        lspconfig["templ"].setup({
-          capabilities = capabilities,
-        })
-      end,
+    -- mason_lspconfig.setup({
+    --   handlers = {
+    --     -- default handler
+    --     function(server_name)
+    --       lspconfig[server_name].setup({
+    --         capabilities = capabilities,
+    --       })
+    --     end,
+    --
+    --     emmet_ls = function()
+    --       -- configure emmet language server
+    --       lspconfig["emmet_ls"].setup({
+    --         capabilities = capabilities,
+    --         filetypes = { "html", "typescriptreact", "javascriptreact", "css", "sass", "scss", "less", "svelte" },
+    --       })
+    --     end,
+    --
+    --     gopls = function()
+    --       lspconfig["gopls"].setup({
+    --         capabilities = capabilities,
+    --         cmd = { "gopls" },
+    --         filetypes = { "go", "gomod", "gowork" },
+    --         -- root_dir = util.root_pattern("go.work", "go.mod", ".git")
+    --         settings = {
+    --           gopls = {
+    --             completeUnimported = true,
+    --             usePlaceholders = true,
+    --           },
+    --         },
+    --       })
+    --     end,
+    --   },
+    -- })
 
-      ["pyright"] = function()
-        lspconfig["pyright"].setup({
-          capabilities = capabilities,
-          filetypes = { "python" },
-        })
-      end,
+    mason_lspconfig.setup({
+      handlers = {
 
-      ["gopls"] = function()
-        lspconfig["gopls"].setup({
-          capabilities = capabilities,
-          cmd = { "gopls" },
-          filetypes = { "go", "gomod", "gowork" },
-          -- root_dir = util.root_pattern("go.work", "go.mod", ".git")
-          settings = {
-            gopls = {
-              completeUnimported = true,
-              usePlaceholders = true,
-            },
-          },
-        })
-      end,
+        -- default handler for installed servers
+        function(server_name)
+          lspconfig[server_name].setup({
+            capabilities = capabilities,
+          })
+        end,
+        ["svelte"] = function()
+          -- configure svelte server
+          lspconfig["svelte"].setup({
+            capabilities = capabilities,
+            on_attach = function(client, bufnr)
+              vim.api.nvim_create_autocmd("BufWritePost", {
+                pattern = { "*.js", "*.ts" },
+                callback = function(ctx)
+                  -- Here use ctx.match instead of ctx.file
+                  client.notify("$/onDidChangeTsOrJsFile", { uri = ctx.match })
+                end,
+              })
+            end,
+          })
+        end,
+        ["graphql"] = function()
+          -- configure graphql language server
+          lspconfig["graphql"].setup({
+            capabilities = capabilities,
+            filetypes = { "graphql", "gql", "svelte", "typescriptreact", "javascriptreact" },
+          })
+        end,
+        ["emmet_ls"] = function()
+          -- configure emmet language server
+          lspconfig["emmet_ls"].setup({
+            capabilities = capabilities,
+            filetypes = { "html", "typescriptreact", "javascriptreact", "css", "sass", "scss", "less", "svelte" },
+          })
+        end,
+        ["templ"] = function()
+          lspconfig["templ"].setup({
+            capabilities = capabilities,
+          })
+        end,
 
-      ["html"] = function()
-        lspconfig["html"].setup({
-          capabilities = capabilities,
-          filetypes = { "html", "templ" },
-        })
-      end,
+        ["pyright"] = function()
+          lspconfig["pyright"].setup({
+            capabilities = capabilities,
+            filetypes = { "python" },
+          })
+        end,
 
-      ["tailwindcss"] = function()
-        lspconfig["tailwindcss"].setup({
-          capabilities = capabilities,
-          filetypes = { "html", "templ", "astro", "javascript", "react" },
-          init_options = { userLanguages = { templ = "html" } },
-        })
-      end,
-      ["htmx"] = function()
-        lspconfig["htmx"].setup({
-          capabilities = capabilities,
-          filetypes = { "html", "templ" },
-        })
-      end,
-
-      ["lua_ls"] = function()
-        -- configure lua server (with special settings)
-        lspconfig["lua_ls"].setup({
-          capabilities = capabilities,
-          settings = {
-            Lua = {
-              -- make the language server recognize "vim" global
-              diagnostics = {
-                globals = { "vim" },
-              },
-              completion = {
-                callSnippet = "Replace",
+        ["gopls"] = function()
+          lspconfig["gopls"].setup({
+            capabilities = capabilities,
+            cmd = { "gopls" },
+            filetypes = { "go", "gomod", "gowork" },
+            -- root_dir = util.root_pattern("go.work", "go.mod", ".git")
+            settings = {
+              gopls = {
+                completeUnimported = true,
+                usePlaceholders = true,
               },
             },
-          },
-        })
-      end,
+          })
+        end,
+
+        ["html"] = function()
+          lspconfig["html"].setup({
+            capabilities = capabilities,
+            filetypes = { "html", "templ" },
+          })
+        end,
+
+        ["tailwindcss"] = function()
+          lspconfig["tailwindcss"].setup({
+            capabilities = capabilities,
+            filetypes = { "html", "templ", "astro", "javascript", "react" },
+            init_options = { userLanguages = { templ = "html" } },
+          })
+        end,
+        ["htmx"] = function()
+          lspconfig["htmx"].setup({
+            capabilities = capabilities,
+            filetypes = { "html", "templ" },
+          })
+        end,
+
+        ["lua_ls"] = function()
+          -- configure lua server (with special settings)
+          lspconfig["lua_ls"].setup({
+            capabilities = capabilities,
+            settings = {
+              Lua = {
+                -- make the language server recognize "vim" global
+                diagnostics = {
+                  globals = { "vim" },
+                },
+                completion = {
+                  callSnippet = "Replace",
+                },
+              },
+            },
+          })
+        end,
+      },
     })
   end,
 }
